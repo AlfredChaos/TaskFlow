@@ -6,9 +6,14 @@ package main
 import (
 	"fmt"
 	"os"
+
+	"github.com/infinityflow/taskflow/internal/cli"
 )
 
 func main() {
-	fmt.Println("taskflow v0.1.0")
-	os.Exit(0)
+	root := cli.NewRootCmd()
+	if err := root.Execute(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
