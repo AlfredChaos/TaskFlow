@@ -6,7 +6,9 @@ package cli
 import (
 	"os"
 
+	tea "github.com/charmbracelet/bubbletea"
 	"github.com/infinityflow/taskflow/internal/store"
+	"github.com/infinityflow/taskflow/internal/tui"
 	"github.com/spf13/cobra"
 )
 
@@ -22,6 +24,20 @@ func NewRootCmd() *cobra.Command {
 		Use:   "taskflow",
 		Short: "Terminal-native project management (CLI Linear)",
 		Long:  "TaskFlow — a terminal-native project management tool inspired by Linear.",
+	}
+
+	// 无子命令时启动 TUI
+	root.RunE = func(cmd *cobra.Command, args []string) error {
+		s, err := OpenStore()
+		if err != nil {
+			return err
+		}
+		defer s.Close()
+
+		app := tui.NewApp(s)
+		p := tea.NewProgram(app, tea.WithAltScreen())
+		_, err = p.Run()
+		return err
 	}
 
 	root.PersistentFlags().BoolVar(&flagJSON, "json", false, "Output in JSON format")
