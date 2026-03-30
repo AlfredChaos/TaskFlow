@@ -30,6 +30,7 @@ func NewRootCmd() *cobra.Command {
 
 	// 注册子命令
 	root.AddCommand(NewProjectCmd())
+	root.AddCommand(NewIssueCmd())
 
 	return root
 }
