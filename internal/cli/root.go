@@ -28,6 +28,9 @@ func NewRootCmd() *cobra.Command {
 	root.PersistentFlags().BoolVar(&flagQuiet, "quiet", false, "Output only IDs")
 	root.PersistentFlags().StringVar(&flagDB, "db", "", "Database path (default: ~/.taskflow/taskflow.db)")
 
+	// 注册子命令
+	root.AddCommand(NewProjectCmd())
+
 	return root
 }
 
